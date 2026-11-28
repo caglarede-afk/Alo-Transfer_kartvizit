@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alo Transfer Adana - Dijital Kartvizit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .kart {
+      background-color: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .etiket {
+      display: inline-block;
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .alt-baslik {
+      font-size: 17px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+    .bilgi-kutusu {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+    .satir {
+      margin-bottom: 12px;
+      font-size: 16px;
+      color: #e2e8f0;
+    }
+    .satir:last-child {
+      margin-bottom: 0;
+    }
+    .satir strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .buton {
+      display: block;
+      width: 100%;
+      padding: 18px 16px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .buton:active {
+      transform: scale(0.98);
+    }
+    .btn-rehber {
+      background-color: #22c55e;
+      color: #052e16;
+    }
+    .btn-ara {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+    .btn-whatsapp {
+      background-color: #10b981;
+      color: #ffffff;
+    }
+    .btn-web {
+      background-color: #334155;
+      color: #f8fafc;
+      font-size: 17px;
+      margin-bottom: 0;
+    }
+    .not {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="kart">
+    <div class="etiket">7/24 HAVALİMANI TRANSFER</div>
+    <h1>Alo Transfer Adana</h1>
+    <p class="alt-baslik">
+      Adana (Seyhan &amp; Çukurova) &harr; Çukurova Uluslararası Havalimanı<br />
+      Konumdan Konuma Yolcu Transferi
+    </p>
+
+    <div class="bilgi-kutusu">
+      <div class="satir">
+        <strong>Rezervasyon Hattı</strong>
+        0552 103 34 10
+      </div>
+      <div class="satir">
+        <strong>Hizmet Bölgesi</strong>
+        Adana (Seyhan ve Çukurova)
+      </div>
+      <div class="satir">
+        <strong>Web Sitesi</strong>
+        alotransfer.net.tr
+      </div>
+    </div>
+
+    <button class="buton btn-rehber" onclick="rehbereKaydet()">
+      &#128222; REHBERE KAYDET
+    </button>
+
+    <a class="buton btn-ara" href="tel:+905521033410">
+      HEMEN ARA
+    </a>
+
+    <a class="buton btn-whatsapp" href="https://wa.me/905521033410?text=Merhaba%2C%20Alo%20Transfer%20Adana%20havaliman%C4%B1%20transferi%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank">
+      WHATSAPP İLE YAZ
+    </a>
+
+    <a class="buton btn-web" href="https://alotransfer.net.tr" target="_blank">
+      WEB SİTESİNE GİT
+    </a>
+
+    <p class="not">Rehbere Kaydet butonuna bastığınızda kişi kartı telefonunuza iner.</p>
+  </div>
+
+  <script>
+    function rehbereKaydet() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Adana;Alo Transfer;;;",
+        "FN:Alo Transfer Adana",
+        "ORG:Alo Transfer Adana",
+        "TITLE:Havalimanı Transfer Hizmeti (Seyhan & Çukurova)",
+        "TEL;TYPE=CELL,VOICE:+905521033410",
+        "URL:https://alotransfer.net.tr",
+        "ADR;TYPE=WORK:;;Seyhan / Çukurova;Adana;;;Türkiye",
+        "NOTE:Adana (Seyhan ve Çukurova) - Çukurova Uluslararası Havalimanı Transfer",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Alo_Transfer_Adana.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
